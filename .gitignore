@@ -1,0 +1,11 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.cache
+publish/
+dist/
+*.exe
+!installer/*.iss
+TestResults/

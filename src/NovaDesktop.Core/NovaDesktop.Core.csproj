@@ -1,0 +1,15 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Platforms>AnyCPU;ARM64;x64</Platforms>
+    <Version>1.0.0</Version>
+    <Company>NOVA Desktop</Company>
+    <Product>NOVA Desktop — Personal Desktop Companion</Product>
+    <Description>Core engine for NOVA Desktop: wallpaper management, dynamic accent extraction, system monitoring, quick launch, and persistence.</Description>
+  </PropertyGroup>
+
+</Project>
