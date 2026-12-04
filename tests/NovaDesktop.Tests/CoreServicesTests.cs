@@ -36,12 +36,16 @@ public sealed class CoreServicesTests : IDisposable
         {
             s.BatterySaverEnabled = true;
             s.WidgetOpacity = 0.72;
+            s.WidgetScale = 1.25;
+            s.Clock.TimeFontSize = 62;
             s.RefreshTime = "08:30";
         });
 
         var reloaded = new SettingsService(_paths);
         Assert.True(reloaded.Current.BatterySaverEnabled);
         Assert.Equal(0.72, reloaded.Current.WidgetOpacity, 2);
+        Assert.Equal(1.25, reloaded.Current.WidgetScale, 2);
+        Assert.Equal(62, reloaded.Current.Clock.TimeFontSize, 2);
         Assert.Equal("08:30", reloaded.Current.RefreshTime);
 
         var exportPath = Path.Combine(_tempDir, "backup.json");

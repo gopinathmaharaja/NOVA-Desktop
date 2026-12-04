@@ -25,7 +25,7 @@ public partial class MainWindow : Window
     private readonly StartupService _startup;
     private readonly WidgetHostManager _widgets;
     private readonly Action _exitAction;
-    private bool _isLoadingUi;
+    private bool _isLoadingUi = true;
 
     public MainWindow(
         SettingsService settings,
@@ -46,6 +46,8 @@ public partial class MainWindow : Window
         _widgets = widgets;
         _exitAction = exitAction;
 
+        // Guard against WPF control initialization events (e.g. Slider.Minimum clamping) mutating settings before LoadUiFromSettings runs.
+        _isLoadingUi = true;
         InitializeComponent();
 
         SidebarArchText.Text = $"{RuntimeInformation.ProcessArchitecture} Native • Low Power";
@@ -259,6 +261,8 @@ public partial class MainWindow : Window
     private void OnOpacityScaleChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
     {
         if (_isLoadingUi || OpacityLabel is null || ScaleLabel is null) return;
+        OpacityLabel.Text = $"Widget Opacity: {SliderOpacity.Value * 100:F0}%";
+        ScaleLabel.Text = $"Widget Scale: {SliderScale.Value * 100:F0}%";
         _settings.Update(s =>
         {
             s.WidgetOpacity = SliderOpacity.Value;
