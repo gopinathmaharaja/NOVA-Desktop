@@ -1,0 +1,8 @@
+# Code Owners for NOVA Desktop
+#
+# To enforce owner approval and PR checks on GitHub:
+# 1. Go to Settings -> Branches -> Branch protection rules (or Rulesets) for `master`.
+# 2. Enable "Require a pull request before merging" and "Require review from Code Owners".
+# 3. Enable "Require status checks to pass before merging" and select "Build & Unit Tests".
+
+* @gopinathmaharaja
